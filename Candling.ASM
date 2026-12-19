@@ -7,9 +7,8 @@ push word 0xA000
 pop es                  
 
 parta:
-mov ah, 0x02
-int 0x1a
-mov ah, dh
+mov al, 0x40
+mov al, dh
 in al, 0x41
 stosw
 mov ah, 0x01 ; Check if key touched
