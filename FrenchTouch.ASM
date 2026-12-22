@@ -4,21 +4,21 @@
     mov ax, 0xb800          ; color text-mode video memory
     mov es, ax
     xor di, di              ; first character cell
-    cld
-    mov bl, 0x1             ; first non-black foreground color
+    cld                     ; for STOSW
+    mov bl, 0x1             ; skip black (0)
 
 next_cell:
     mov cx, 0xefff
     loop $
 no_key:
-    mov al, 0x1             ; CP437 smiling face: ☺
+    mov al, 0x1             ; smiling face
     mov ah, bl              ; colored foreground, black background
     stosw                   ; write it
 
     inc bl
     cmp bl, 0x10
     jb color_ok
-    mov bl, 0x1             ; skip black
+    mov bl, 0x1             ; skip black (0)
 
 color_ok:
     cmp di, 0xfa0           ; 80 * 25 * 2 = 0xfa0 bytes
