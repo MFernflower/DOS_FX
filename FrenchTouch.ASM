@@ -3,28 +3,30 @@
     org 0x100
     mov ax, 0xb800          ; color text-mode video memory
     mov es, ax
+    
     xor di, di              ; first character cell
     cld                     ; for STOSW
     mov bl, 0x1             ; skip black (0)
 
-next_cell:
+main_loop:
     mov cx, 0xefff
     loop $
-no_key:
+    
     mov al, 0x1             ; smiling face
     mov ah, bl              ; colored foreground, black background
     stosw                   ; write it
 
     inc bl
     cmp bl, 0x10
-    jb color_ok
+    jb write_done
     mov bl, 0x1             ; skip black (0)
 
-color_ok:
+write_done:
     cmp di, 0xfa0           ; 80 * 25 * 2 = 0xfa0 bytes
-    jb next_cell
+    jb main_loop
+    
     mov dx, text         ; Load address of exit text
     mov ah, 0x09         ; Print string function
     int 0x21             ; Call DOS interrupt
     int 0x20             ; Exit
-    text db "This PC is currently high, please try again later", 0x21, 0x24
+    text db "Something went wrong. Please try your call again later.", 0x24
