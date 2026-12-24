@@ -1,5 +1,5 @@
+    ; So named because a French AI model (NemoChonk) wrote the code for the main effect, It's pretty good at writing code, I only had to edit the output a tiny bit!
     use16
-    ; So named because a French AI model (NemoChonk) wrote the code for the main effect
     org 0x100
     mov ax, 0xb800          ; color text-mode video memory
     mov es, ax
@@ -8,20 +8,17 @@
     mov bl, 0x04             ; skip black (0)
     cld                     ; for STOSW
 main_loop:
-    mov cx, 0xefff
+    mov cx, 0xffff          
     loop $
     
     mov al, 0x01             ; smiling face
     mov ah, bl              ; colored foreground, black background
     stosw                   ; write it
-    
-    ; skip black (0)
-    inc bl
+    inc bl                  ; next color in lineup
     cmp bl, 0x10
     jb write_done
-    mov bl, 0x1            
-    ; end
-    
+    mov bl, 0x4             
+
 write_done:
     cmp di, 0xfa0           ; 80 * 25 * 2 = 0xfa0 bytes
     jb main_loop
@@ -29,4 +26,4 @@ write_done:
     mov ah, 0x09         ; Print string function
     int 0x21             ; Call DOS interrupt
     int 0x20             ; Exit
-    text db "Something went wrong. Please try your call again later.", 0x24
+    text db "Something went wrong. Please try your call again later.$"
