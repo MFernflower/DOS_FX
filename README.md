@@ -47,8 +47,10 @@ It's a mix. Some programs were written from scratch by hand where as others star
 
 ---
 
-## Notes
+## Final Note
 
 Some of this code is messy
+
 It all works
+
 I test each com file on my Pentium III freedos rig
