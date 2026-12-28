@@ -1,6 +1,6 @@
 A collection of [flat assembler (FASM)](https://flatassembler.net/) programs inspired by the MS-DOS viruses, pranks, and party tricks of the mid-1980s to early-1990s.
 
-Everything here is 100% benign — no infection, no payload, just nostalgia and some questionable use of `in ah, 0x40`. Some of them will happily hang your machine, which is exactly the point.
+Everything here is 100% benign — no infection routines, just nostalgia and some questionable use of `in ah, 0x40`. Some of them will happily hang your machine, which is exactly the point.
 
 ---
 
