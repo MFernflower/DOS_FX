@@ -1,6 +1,6 @@
-A collection of [flat assembler (FASM)](https://flatassembler.net/) programs inspired by the MS-DOS viruses, pranks, and party tricks of the mid-1980s to early-1990s.
+A collection of 16 bit MS-DOS programs inspired by the viruses, pranks, and party tricks of the mid-1980s to early-1990s.
 
-Everything here is 100% benign — no infection routines, just nostalgia and some questionable use of `in ah, 0x40`. Some of them will happily hang your machine, which is exactly the point.
+Everything here is 100% benign — no infection or file system destruction routines are present, just nostalgia and some questionable use of `in ah, 0x40`. Some of them will happily hang your machine, which is exactly the point.
 
 ---
 
@@ -26,13 +26,13 @@ Requires `make` and `fasm`:
 make
 ```
 
-Cross-assembling on Linux and testing on real hardware works fine!
+Cross-assembling on Linux and testing on real hardware or DOSBOX works fine!
 
 ---
 
 ## How These Were Made
 
-It's a mix. Some programs were written from scratch by hand where as others started as AI output — LLMs are good at plausible-looking 80386 assembly and bad at assembly that actually assembles and runs without human intervention!
+Some programs were written from scratch by hand where as others started as AI output — LLMs are *good* at generating plausible-looking 80386 assembly and *bad* at generating assembly that actually assembles and runs without hand editing!
 
 
 ---
@@ -49,8 +49,10 @@ It's a mix. Some programs were written from scratch by hand where as others star
 
 ## Final Note
 
-Some of this code is messy
+Some of this code is very messy
 
 It all works
 
-I test each com file on my Pentium III freedos rig
+I test each com file on my Pentium III FreeDOS rig
+
+Enjoy
