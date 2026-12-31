@@ -65,10 +65,8 @@ start_output:
     loopnz decode
 
 done:
-    mov cx, FFFFh
+    mov cx, afffh
     loop $
-    xor ah, ah
-    int 16h
     int 20h
 
 payload file 'PAYLOAD.BIN'
