@@ -1,4 +1,4 @@
-; this is based on some FASM for DOS example code - I just hacked it up to look more like the DOS virus classic 'TEQUILA'
+; this is based on some FASM example code - I just hacked it up to look more like the DOS virus classic 'TEQUILA'
 use16
 org 0x100
 mov ax,0x0013
