@@ -1,6 +1,6 @@
 A collection of 16 bit MS-DOS programs inspired by the viruses, pranks, and party tricks of the mid-1980s to early-1990s.
 
-Everything here is 100% benign — no infection or file system destruction routines are present, just nostalgia and some questionable use of `in ah, 0x40`. Some of them will happily hang your machine, which is exactly the point.
+Everything here is 100% benign — no infection or file system destruction routines are present, just nostalgia and some questionable use of `insw`. Some of them will happily hang your machine, which is exactly the point.
 
 ---
 
@@ -8,7 +8,7 @@ Everything here is 100% benign — no infection or file system destruction routi
 
 Most of these programs are completely harmless. The exceptions are prefixed with `P_`:
 
-> **`P_` programs hang MS-DOS on purpose.** Recovery requires a **power cycle** — a `Ctrl+Alt+Del` won't cut it.
+> **`P_` programs hang MS-DOS on purpose.** Recovery often requires a **power cycle** — a `Ctrl+Alt+Del` won't cut it most of the time!
 
 ---
 
@@ -32,8 +32,7 @@ Cross-assembling on Linux and testing on real hardware or DOSBOX works fine!
 
 ## How These Were Made
 
-Some programs were written from scratch by hand where as others started as AI output — LLMs are *good* at generating plausible-looking 80386 assembly and *bad* at generating assembly that actually assembles and runs without hand editing!
-
+All programs have been coded by hand but some programs and ideas did start out as AI output —  In these cases, all of the AI generated code was hand edited to prevent issues!
 
 ---
 
