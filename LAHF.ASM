@@ -20,4 +20,4 @@ PrintLoop:
     mov ah, 0x9         ; Print string function
     int 0x21             
     int 0x20
-    text db "Hiding in the pattern in between the rows?$"
+    text db "Hiding in the pattern in between the rows?$" ; Love me some carbon-based lifeforms!
