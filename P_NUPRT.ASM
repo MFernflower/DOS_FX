@@ -5,6 +5,6 @@ org 0x100
 les ax, [si]
 aas
 XS:
-mov dx, 0x40
-insb
+stosb
+in ax, 0x40
 jmp XS
