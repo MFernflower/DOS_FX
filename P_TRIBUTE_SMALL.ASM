@@ -16,7 +16,7 @@ decode:
     stosw
 next:
     loop decode
-    jmp done
+    jmp hang
 
 foreground:
     cmp al, 16
@@ -64,9 +64,7 @@ start_output:
     dec cx
     loopnz decode
 
-done:
-    mov cx, 0xFFFF 
-    loop $
-    int 20h
+hang:
+jmp hang
 
 payload file 'PAYLOAD.BIN'
