@@ -1,6 +1,6 @@
     use16
-    org 0x100                  ; MOZZIE.asm -  AI optimized version of SKEETER.asm that compiles to a com file
-    mov cx, 4                  ; How many loops?
+    org 0x100                 
+    mov cx, 4                  ; How many sound loops?
     ; BEGIN AI OPTIMIZED CODE FOR SOUND EFFECT
 mosquito_loop:
     push cx                    ; Save loop counter
