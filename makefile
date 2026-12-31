@@ -3,20 +3,17 @@ SRC_DIR = .
 BIN_DIR = bin_out
 
 # Define the source files
-ASM_SOURCES := $(wildcard $(SRC_DIR)/*.asm $(SRC_DIR)/*.ASM)
+ASM_SOURCES := $(wildcard $(SRC_DIR)/*.ASM)
 
-# Define the output files (.com) that will be created locally
-COM_OUTPUTS := $(patsubst %.asm, %.com, $(patsubst %.ASM, %.COM, $(notdir $(ASM_SOURCES))))
+# Define the output files (.COM) that will be created locally
+COM_OUTPUTS := $(patsubst %.ASM, %.COM, $(notdir $(ASM_SOURCES)))
 
 .PHONY: all clean
 
 all: $(BIN_DIR) $(COM_OUTPUTS)
 	mv $(COM_OUTPUTS) $(BIN_DIR)/
 
-# Rule to assemble source files into .com in the current directory
-%.com: %.asm
-	fasm $<
-
+# Rule to assemble source files into .COM in the current directory
 %.COM: %.ASM
 	fasm $<
 
@@ -26,5 +23,5 @@ $(BIN_DIR):
 
 # Rule to clean up generated files and directory
 clean:
-	rm -f $(COM_OUTPUTS) $(BIN_DIR)/*.{com,COM}
+	rm -f $(COM_OUTPUTS) $(BIN_DIR)/*.COM
 	rmdir --ignore-fail-on-non-empty $(BIN_DIR)
