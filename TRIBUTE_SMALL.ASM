@@ -65,7 +65,7 @@ start_output:
     loopnz decode
 
 done:
-    mov cx, afffh
+    mov cx, 0xFFFF 
     loop $
     int 20h
 
